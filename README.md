@@ -1,5 +1,7 @@
 # Cooled nozzle in OpenFOAM 14: hot gas, steel and coolant solved together
 
+By Ramesh M, CFD engineer. [rameshmg.com](https://rameshmg.com) | [LinkedIn](https://linkedin.com/in/inramesh)
+
 Hot air speeds up to supersonic through a nozzle, heats a steel wall, and water or kerosene in small channels carries the heat away. All three are solved in one steady calculation (`foamMultiRun`), and the wall temperature is a result, not an input.
 
 The hot gas side, the steel wall and a heated kerosene tube are each compared with published measurements. The water channels and the complete cooled nozzle are not: those results are predictions, and nobody has tested them.
@@ -68,6 +70,16 @@ BSL is Menter's baseline model: SST without the shear stress limiter and with on
 To go back a step, delete the `kOmegaSSTCoeffs` line in `constant/momentumTransport` (step 2), and also fix omega at the inlet to 7.8e4 1/s for the 10.4 bar test (step 1).
 
 k-epsilon with wall functions was tried too: 28 % at 10.4 bar.
+
+Mesh check at 10.4 bar, final settings:
+
+| Cells | Average error | Heat flux at the throat |
+|---|---|---|
+| 21,462 | 11.9 % | 532 kW/m² |
+| 48,400 (used here) | 12.2 % | 542 kW/m² |
+| 108,735 | 12.5 % | 551 kW/m² |
+
+The mesh used here is within 2 % of the finest one all along the nozzle. That is small next to the 12 % error, but the heat flux still rises by nearly 2 % with each finer mesh, so it is not fully independent of the mesh. To repeat it, change `Refine` at the top of `nozzle.geo` to 0.667 or 1.5.
 
 **What is still wrong:** the first part of the cone is too hot, by up to 38 % at 10.4 bar and 81 % at 5.2 bar. At 13.9 bar the peak before the throat is 21 % too low.
 

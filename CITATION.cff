@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Cooled nozzle in OpenFOAM 14: hot gas, steel and coolant solved together"
+abstract: "A supersonic nozzle with hot air, a steel wall and water or kerosene cooling channels, solved together in one steady OpenFOAM calculation. The hot gas side, the steel wall and a heated kerosene tube are compared with published measurements. The complete cooled nozzle is a prediction."
+authors:
+  - given-names: Ramesh
+    family-names: M
+    orcid: "https://orcid.org/0000-0001-8058-3311"
+    website: "https://rameshmg.com"
+version: "1.0"
+date-released: "2026-12-30"
+doi: 10.5281/zenodo.25780581
+license: MIT
+repository-code: "https://github.com/inRamesh/openfoam-cht-nozzle"
+keywords:
+  - CFD
+  - OpenFOAM
+  - conjugate heat transfer
+  - nozzle
+  - regenerative cooling

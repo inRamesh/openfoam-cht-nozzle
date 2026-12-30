@@ -10,6 +10,14 @@ The hot gas side, the steel wall and a heated kerosene tube are each compared wi
 
 *Cases 3 and 4. Steady result: the arrows follow the computed velocity, slowed down, the air much more than the coolant. Half of one channel is simulated; the full ring is that result repeated by symmetry.*
 
+## Operating conditions
+
+| What | Value |
+|---|---|
+| Hot air before the nozzle | 10.4 bar and 824 K (cases 1, 3 and 4), 5.2 bar and 843 K (cases 1 and 2), 13.9 bar and 837 K (case 1) |
+| Throat | 45.8 mm diameter, Reynolds number about 2.0 million at 10.4 bar (from the calculated mass flow, the throat diameter and the air viscosity at the throat) |
+| Coolant, cases 3 and 4 | Water or kerosene, 6 m/s and 300 K at the inlet, 40 channels, against the air flow |
+
 ## The five cases
 
 Ordinary OpenFOAM case folders. Gmsh makes the mesh, `./Allrun` does the rest.
@@ -109,7 +117,7 @@ The tube suggests that the kerosene side cools a little too well, so the real wa
 ## Limits
 
 - The channels, the 1 mm liner and the coolant speed are generic choices, not from any engine. The coolant flow is large for the heat load, so the kerosene as a whole warms by only about 4 K. A real engine has far less fuel per unit of heat.
-- The gas is 824 K air. No combustion, radiation, boiling or fuel deposits.
+- The gas is hot air at 824 to 843 K. No combustion, radiation, boiling or fuel deposits.
 - Inlet turbulence (5 %, eddies of 7 % of the pipe diameter) is assumed. JPL measured the incoming boundary layer; at 10.4 bar the calculated one is about 35 % thicker.
 - JPL gives its largest error as 8 % at the throat at high pressure and 21 % near the inlet at low pressure.
 - Case 2: four of the ten outer wall temperatures are estimates, because no isotherm in the report reaches the surface there. With 27 instead of 33.9 W/m K for the steel, the wall temperature error is 4.7 %.

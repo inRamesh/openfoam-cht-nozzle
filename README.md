@@ -1,6 +1,6 @@
 # Cooled nozzle in OpenFOAM 14: hot gas, steel and coolant solved together
 
-By Ramesh M, CFD engineer. [rameshmg.com](https://rameshmg.com) | [LinkedIn](https://linkedin.com/in/inramesh)
+By Ramesh M, CFD engineer. [rameshmg.com](https://rameshmg.com) | [LinkedIn](https://linkedin.com/in/inramesh) | DOI: [10.5281/zenodo.25780581](https://doi.org/10.5281/zenodo.25780581)
 
 Hot air speeds up to supersonic through a nozzle, heats a steel wall, and water or kerosene in small channels carries the heat away. All three are solved in one steady calculation (`foamMultiRun`), and the wall temperature is a result, not an input.
 
@@ -121,6 +121,12 @@ The tube suggests that the kerosene side cools a little too well, so the real wa
 - The density term in the pressure equation is first order. Sharper schemes did not settle.
 
 [docs/settings.md](docs/settings.md) explains the settings.
+
+## Cite
+
+Ramesh M (2026). *Cooled nozzle in OpenFOAM 14: hot gas, steel and coolant solved together*. Zenodo. https://doi.org/10.5281/zenodo.25780581
+
+This DOI always leads to the newest version. Version 1.0 is [10.5281/zenodo.25780582](https://doi.org/10.5281/zenodo.25780582).
 
 ## Sources
 

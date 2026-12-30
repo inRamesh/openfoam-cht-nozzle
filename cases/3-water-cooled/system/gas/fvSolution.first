@@ -1,0 +1,47 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvSolution.first;
+}
+
+solvers
+{
+    p
+    {
+        solver          PBiCGStab;
+        preconditioner
+        {
+            preconditioner  GAMG;
+            smoother        DILUGaussSeidel;
+            tolerance       1e-12;
+            relTol          0;
+            nVcycles        1;
+        }
+        tolerance       1e-12;
+        relTol          0.01;
+        maxIter         100;
+    }
+
+    "(U|h|k|omega)"
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-12;
+        relTol          0.05;
+    }
+}
+
+PIMPLE
+{
+    momentumPredictor yes;
+    nNonOrthogonalCorrectors 0;
+    transonic       yes;
+    consistent      yes;
+}
+
+relaxationFactors
+{
+    fields          { p 0.7; }
+    equations       { p 1; U 0.9; h 0.95; "(k|omega)" 0.9; }
+}

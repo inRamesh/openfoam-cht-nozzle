@@ -1,0 +1,225 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      functions;
+}
+
+resGas
+{
+    type            residuals;
+    libs            ("libutilityFunctionObjects.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    fields          (p U h k omega);
+    region          gas;
+}
+
+resCoolant
+{
+    type            residuals;
+    libs            ("libutilityFunctionObjects.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    fields          (p U h k omega);
+    region          coolant;
+}
+
+resSteel
+{
+    type            residuals;
+    libs            ("libutilityFunctionObjects.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    fields          (e);
+    region          steel;
+}
+
+massIn
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           inlet;
+    fields          (phi);
+    operation       sum;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+    region          gas;
+}
+
+massOut
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           outlet;
+    fields          (phi);
+    operation       sum;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+    region          gas;
+}
+
+coolantIn
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           coolantInlet;
+    fields          (phi);
+    operation       sum;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+    region          coolant;
+}
+
+coolantOut
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           coolantOutlet;
+    fields          (phi);
+    operation       sum;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+    region          coolant;
+}
+
+heatGas
+{
+    type            wallHeatFlux;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    objects         ();     // totals only, the field is written by the next function
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+    region          gas;
+}
+
+heatCoolant
+{
+    type            wallHeatFlux;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    objects         ();     // totals only, the field is written by the next function
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+    region          coolant;
+}
+
+heatFieldGas
+{
+    type            wallHeatFlux;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+    region          gas;
+}
+
+heatFieldCoolant
+{
+    type            wallHeatFlux;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+    region          coolant;
+}
+
+maxSteel
+{
+    type            volFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    cellZone        all;
+    fields          (T);
+    operation       max;
+    region          steel;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+}
+
+maxCoolant
+{
+    type            volFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    cellZone        all;
+    fields          (T);
+    operation       max;
+    region          coolant;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+}
+
+yPlusGas
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+    region          gas;
+}
+
+yPlusCoolant
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+    region          coolant;
+}
+
+// Plain text tables along the walls: x y z and the value
+gasWall
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    region          gas;
+    executeControl  writeTime;
+    writeControl    writeTime;
+    surfaceFormat   raw;
+    interpolationScheme cell;
+    fields          (T wallHeatFlux yPlus);
+    surfaces        ( gas_to_steel { type patch; patches (gas_to_steel); interpolate false; } );
+}
+
+coolantWall
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    region          coolant;
+    executeControl  writeTime;
+    writeControl    writeTime;
+    surfaceFormat   raw;
+    interpolationScheme cell;
+    fields          (T wallHeatFlux yPlus);
+    surfaces        ( coolant_to_steel { type patch; patches (coolant_to_steel); interpolate false; } );
+}

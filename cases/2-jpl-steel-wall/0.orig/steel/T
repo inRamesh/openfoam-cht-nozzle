@@ -1,0 +1,47 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 380;
+
+boundaryField
+{
+    steel_to_gas                            // calculated: this is what gets compared with JPL
+    {
+        type            coupledTemperature;
+        value           uniform 400;
+    }
+    waterSide                               // read from the isotherms in JPL TR 32-415, Fig. 5 (test 262): position (m), temperature (K)
+    {
+        type            functionalFixedValue;
+        value
+        {
+            type        distanceFunction;
+            direction   (1 0 0);
+            function
+            {
+                type    table;
+                values
+                (
+                    (0.0223 351.5)          // a little below 175 F, estimated
+                    (0.0456 352.6)          // 175 F
+                    (0.0707 366.5)          // 200 F
+                    (0.0783 380.4)          // 225 F
+                    (0.0873 385.9)          // between 225 and 250 F, estimated
+                    (0.0959 380.4)          // 225 F
+                    (0.1046 366.5)          // 200 F
+                    (0.1204 352.6)          // 175 F
+                    (0.1294 338.7)          // 150 F
+                    (0.1430 335.9)          // a little below 150 F, estimated
+                );
+            }
+        }
+    }
+    steelEnds { type zeroGradient; }
+    "(back|front).*" { type wedge; }
+}

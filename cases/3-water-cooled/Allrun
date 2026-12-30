@@ -1,0 +1,28 @@
+#!/bin/sh
+# Hot gas, steel wall and coolant solved together.
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# mesh: one Gmsh file with three named volumes, split into three regions
+runApplication gmsh -3 cht3d.geo -setnumber Refine ${REFINE:-1} -o cht3d.msh
+runApplication gmshToFoam cht3d.msh
+for p in approach jacket steelEnds; do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wall > /dev/null; done
+for p in symmetryGas0 symmetryGas1 symmetrySteel0 symmetrySteel1 symmetryCoolant; do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set symmetry > /dev/null; done
+runApplication splitMeshRegions -cellZones '(gas steel coolant)'
+rm -rf constant/polyMesh constant/cellToRegion 0
+for r in gas steel coolant; do runApplication -s $r checkMesh -region $r; done
+
+cp -r 0.orig 0
+runApplication decomposePar -allRegions
+
+# first order until the flow has formed
+for r in gas coolant; do for f in fvSchemes fvSolution; do cp system/$r/$f.first system/$r/$f; done; done
+foamDictionary system/controlDict -entry endTime -set 500 > /dev/null
+runParallel foamMultiRun
+
+# second order for the result
+for r in gas coolant; do for f in fvSchemes fvSolution; do cp system/$r/$f.second system/$r/$f; done; done
+foamDictionary system/controlDict -entry endTime -set 3000 > /dev/null
+runParallel -a foamMultiRun
+
+runApplication reconstructPar -allRegions -latestTime

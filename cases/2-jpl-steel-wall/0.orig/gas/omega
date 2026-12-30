@@ -1,0 +1,23 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 1e5;
+
+boundaryField
+{
+    inlet
+    {
+        type            turbulentMixingLengthFrequencyInlet;
+        mixingLength    8.9e-3;             // 7 % of the pipe diameter, assumed
+        value           uniform 525;
+    }
+    outlet { type zeroGradient; }
+    "(approach|gas_to_steel)" { type omegaWallFunction; value uniform 525; }
+    "(back|front).*" { type wedge; }
+}

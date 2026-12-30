@@ -1,0 +1,15 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      decomposeParDict;
+}
+
+// slices along the axis, so the thin wall layers stay on one core
+numberOfSubdomains 8;
+method          hierarchical;
+hierarchicalCoeffs
+{
+    n               (8 1 1);
+    order           xyz;
+}

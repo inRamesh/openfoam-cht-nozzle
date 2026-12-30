@@ -1,0 +1,105 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+// Start field: ideal nozzle flow without friction, as a table of position (m) and value.
+dimensions      [0 0 0 1 0 0 0];
+
+internalField
+{
+    type        distanceFunction;
+    direction   (1 0 0);
+    function
+    {
+        type    table;
+        values
+        (
+            (-0.4572 836.37)
+            (0.0000 836.367)
+            (0.0060 836.32)
+            (0.0120 836.2)
+            (0.0181 835.957)
+            (0.0241 835.597)
+            (0.0301 835.097)
+            (0.0361 834.388)
+            (0.0421 833.351)
+            (0.0482 831.781)
+            (0.0542 829.295)
+            (0.0602 825.118)
+            (0.0662 817.455)
+            (0.0722 803.094)
+            (0.0783 781.533)
+            (0.0843 751.586)
+            (0.0903 709.51)
+            (0.0907 709.51)
+            (0.0963 665.754)
+            (0.1023 612.301)
+            (0.1084 564.96)
+            (0.1144 529.08)
+            (0.1204 499.61)
+            (0.1264 474.487)
+            (0.1324 452.586)
+            (0.1385 433.203)
+            (0.1445 415.852)
+            (0.1505 400.184)
+        );
+    }
+}
+
+boundaryField
+{
+    inlet
+    {
+        type            totalTemperature;
+        gamma           1.351;
+        T0              uniform 837.2;
+        value           $T0;
+    }
+    outlet { type zeroGradient; }
+    approach { type fixedValue; value uniform 443; }
+    nozzle                                  // measured by JPL (test 273, smoothed): position (m), temperature (K)
+    {
+        type            functionalFixedValue;
+        value
+        {
+            type        distanceFunction;
+            direction   (1 0 0);
+            function
+            {
+                type    table;
+                values
+                (
+                (0.02002 443.2)
+                (0.02528 450.7)
+                (0.03055 462.1)
+                (0.03582 479.7)
+                (0.04109 499.1)
+                (0.04635 514.5)
+                (0.05162 522.3)
+                (0.05689 525.8)
+                (0.06215 539.3)
+                (0.06742 557.5)
+                (0.07269 571.4)
+                (0.07796 578.5)
+                (0.08322 578.6)
+                (0.08849 570.4)
+                (0.09376 558.3)
+                (0.09903 542.1)
+                (0.10429 523.5)
+                (0.10956 510.4)
+                (0.11483 499.6)
+                (0.12010 491.9)
+                (0.12536 483.8)
+                (0.13063 471.3)
+                (0.13590 452.3)
+                (0.14116 431.1)
+                );
+            }
+        }
+    }
+    back { type wedge; }
+    front { type wedge; }
+}

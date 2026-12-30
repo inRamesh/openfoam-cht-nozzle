@@ -1,0 +1,28 @@
+#!/bin/sh
+# Hot gas only, compared with JPL's measured heat flux.
+# ./Allrun is test 268 (10.4 bar). TEST=262 ./Allrun is 5.2 bar, TEST=273 ./Allrun is 13.9 bar.
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# mesh: Gmsh writes it, gmshToFoam reads it, then the patches get their types
+runApplication gmsh -3 gas2d.geo -o gas2d.msh
+runApplication gmshToFoam gas2d.msh
+for p in approach nozzle; do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wall > /dev/null; done
+for p in back front;      do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wedge > /dev/null; done
+runApplication checkMesh
+
+cp -r 0.orig 0
+[ -n "$TEST" ] && [ "$TEST" != 268 ] && cp tests/$TEST/* 0/
+runApplication decomposePar
+
+# first order until the flow has formed
+cp system/fvSchemes.first system/fvSchemes; cp system/fvSolution.first system/fvSolution
+foamDictionary system/controlDict -entry endTime -set 1000 > /dev/null
+runParallel foamRun
+
+# second order for the result
+cp system/fvSchemes.second system/fvSchemes; cp system/fvSolution.second system/fvSolution
+foamDictionary system/controlDict -entry endTime -set 3000 > /dev/null
+runParallel -a foamRun
+
+runApplication reconstructPar -latestTime

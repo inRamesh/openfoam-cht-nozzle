@@ -1,0 +1,25 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 373;
+
+boundaryField
+{
+    inlet { type fixedValue; value uniform 373; }
+    outlet { type zeroGradient; }
+    heated
+    {
+        type            externalTemperature;
+        q               constant 3e5;      // 300 kW/m2 into the kerosene
+        value           uniform 450;
+    }
+    unheated { type zeroGradient; }
+    back { type wedge; }
+    front { type wedge; }
+}

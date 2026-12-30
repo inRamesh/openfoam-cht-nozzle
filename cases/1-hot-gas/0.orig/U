@@ -1,0 +1,63 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+// Start field: ideal nozzle flow without friction, as a table of position (m) and value.
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField
+{
+    type        distanceFunction;
+    direction   (1 0 0);
+    function
+    {
+        type    table;
+        values
+        (
+            (-0.4572 (42.7 0 0))
+            (0.0000 (42.7 0 0))
+            (0.0060 (43.9 0 0))
+            (0.0120 (46.7 0 0))
+            (0.0181 (52.0 0 0))
+            (0.0241 (58.9 0 0))
+            (0.0301 (67.4 0 0))
+            (0.0361 (77.8 0 0))
+            (0.0421 (90.9 0 0))
+            (0.0482 (107.8 0 0))
+            (0.0542 (130.1 0 0))
+            (0.0602 (160.8 0 0))
+            (0.0662 (205.5 0 0))
+            (0.0722 (270.0 0 0))
+            (0.0783 (344.9 0 0))
+            (0.0843 (427.7 0 0))
+            (0.0903 (522.3 0 0))
+            (0.0907 (522.3 0 0))
+            (0.0963 (605.1 0 0))
+            (0.1023 (693.1 0 0))
+            (0.1084 (762.5 0 0))
+            (0.1144 (811.2 0 0))
+            (0.1204 (849.1 0 0))
+            (0.1264 (880.2 0 0))
+            (0.1324 (906.3 0 0))
+            (0.1385 (928.9 0 0))
+            (0.1445 (948.6 0 0))
+            (0.1505 (966.1 0 0))
+        );
+    }
+}
+
+boundaryField
+{
+    inlet
+    {
+        type            pressureInletVelocity;
+        value           uniform (40 0 0);
+    }
+    outlet { type zeroGradient; }
+    "(approach|nozzle)" { type noSlip; }
+    back { type wedge; }
+    front { type wedge; }
+}

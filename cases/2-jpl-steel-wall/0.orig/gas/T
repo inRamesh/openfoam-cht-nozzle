@@ -1,0 +1,69 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+// Start field: ideal nozzle flow without friction, as a table of position (m) and value.
+dimensions      [0 0 0 1 0 0 0];
+
+internalField
+{
+    type        distanceFunction;
+    direction   (1 0 0);
+    function
+    {
+        type    table;
+        values
+        (
+            (-0.4572 842.475)
+            (0.0000 842.472)
+            (0.0060 842.425)
+            (0.0120 842.304)
+            (0.0181 842.059)
+            (0.0241 841.696)
+            (0.0301 841.193)
+            (0.0361 840.479)
+            (0.0421 839.434)
+            (0.0482 837.853)
+            (0.0542 835.349)
+            (0.0602 831.141)
+            (0.0662 823.422)
+            (0.0722 808.956)
+            (0.0783 787.238)
+            (0.0843 757.072)
+            (0.0903 714.689)
+            (0.0907 714.689)
+            (0.0963 670.613)
+            (0.1023 616.77)
+            (0.1084 569.084)
+            (0.1144 532.942)
+            (0.1204 503.257)
+            (0.1264 477.95)
+            (0.1324 455.89)
+            (0.1385 436.365)
+            (0.1445 418.888)
+            (0.1505 403.105)
+        );
+    }
+}
+
+boundaryField
+{
+    inlet
+    {
+        type            totalTemperature;
+        gamma           1.351;
+        T0              uniform 843.3;
+        value           $T0;
+    }
+    outlet { type zeroGradient; }
+    approach { type fixedValue; value uniform 374; }
+    gas_to_steel                            // coupled: temperature and heat flux match the steel
+    {
+        type            coupledTemperature;
+        value           uniform 370;
+    }
+    "(back|front).*" { type wedge; }
+}

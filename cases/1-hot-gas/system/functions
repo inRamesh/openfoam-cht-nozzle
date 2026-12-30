@@ -1,0 +1,91 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      functions;
+}
+
+residuals
+{
+    type            residuals;
+    libs            ("libutilityFunctionObjects.so");
+    writeControl    timeStep;
+    writeInterval   1;
+    fields          (p U h k omega);
+}
+
+massIn
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           inlet;
+    fields          (phi);
+    operation       sum;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+}
+
+massOut
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           outlet;
+    fields          (phi);
+    operation       sum;
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+}
+
+wallHeat
+{
+    type            wallHeatFlux;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    objects         ();     // totals only, the field is written by the next function
+    executeControl  timeStep;
+    executeInterval 20;
+    writeControl    timeStep;
+    writeInterval   20;
+}
+
+wallHeatField
+{
+    type            wallHeatFlux;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+}
+
+yPlus
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+}
+
+// Heat flux along the nozzle wall as a plain text table: x y z q
+wallTable
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    executeControl  writeTime;
+    writeControl    writeTime;
+    surfaceFormat   raw;
+    interpolationScheme cell;
+    fields          (wallHeatFlux yPlus);
+    surfaces
+    (
+        nozzle { type patch; patches (nozzle); interpolate false; }
+    );
+}

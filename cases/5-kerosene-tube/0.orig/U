@@ -1,0 +1,24 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (1.5923 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            flowRateInletVelocity;
+        massFlowRate    constant 4.166667e-05;   // 3 g/s, times 5/360 for the wedge
+        value           uniform (1.5923 0 0);
+    }
+    outlet { type zeroGradient; }
+    "(un)?heated" { type noSlip; }
+    back { type wedge; }
+    front { type wedge; }
+}

@@ -1,0 +1,42 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      functions;
+}
+
+yPlus
+{
+    type            yPlus;
+    libs            ("libfieldFunctionObjects.so");
+    log             false;
+    executeControl  writeTime;
+    writeControl    writeTime;
+}
+
+// wall temperature as a plain text table: x y z T yPlus
+wall
+{
+    type            surfaces;
+    libs            ("libsampling.so");
+    executeControl  writeTime;
+    writeControl    writeTime;
+    surfaceFormat   raw;
+    interpolationScheme cell;
+    fields          (T yPlus);
+    surfaces        ( heated { type patch; patches (heated); interpolate false; } );
+}
+
+outletT
+{
+    type            surfaceFieldValue;
+    libs            ("libfieldFunctionObjects.so");
+    writeFields     false;
+    log             false;
+    patch           outlet;
+    fields          (T);
+    weightField     phi;
+    operation       average;
+    writeControl    timeStep;
+    writeInterval   100;
+}

@@ -1,0 +1,21 @@
+# everything a run creates
+cases/*/0/
+cases/*/[1-9]*/
+cases/*/processor*/
+cases/*/postProcessing/
+cases/*/dynamicCode/
+cases/*/VTK/
+cases/*/log.*
+cases/*/*.msh
+cases/*/*.foam
+cases/*/compare.png
+cases/**/polyMesh/
+cases/*/constant/cellToRegion
+cases/*/system/fvSchemes
+cases/*/system/gas/fvSchemes
+cases/*/system/gas/fvSolution
+cases/*/system/coolant/fvSchemes
+cases/*/system/coolant/fvSolution
+cases/1-hot-gas/system/fvSolution
+cases/5-kerosene-tube/system/fvSolution
+__pycache__/

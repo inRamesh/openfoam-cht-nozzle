@@ -1,0 +1,33 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      physicalProperties;
+}
+
+// Liquid kerosene (RP-1), 290 to 610 K, from public NIST reports:
+//   density, conductivity  measured, NISTIR 6646 Table 10, rows at 0.2 to 1.1 MPa
+//   viscosity              NISTIR 6646 Eq. (1): measured up to 333 K, 4 percent low against the 400 K point, extrapolated above that
+//   heat capacity          NASA CR-168277 (1983) Table IV, RP-1, straight line fit, 300 to 625 K
+thermoType
+{
+    type            heRhoThermo;
+    mixture         pureMixture;
+    transport       polynomial;
+    thermo          hPolynomial;
+    equationOfState icoPolynomial;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture
+{
+    specie          { molWeight 167.3; }
+    equationOfState { rhoCoeffs<8> (1.276403231e+03 -2.779304564e+00 5.364444688e-03 -4.733893177e-06 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00); }
+    thermodynamics  { hf 0; sf 0; CpCoeffs<8> (714.462 4.2699 0 0 0 0 0 0); }
+    transport
+    {
+        muCoeffs<8>    (3.546645849e-01 -5.009668687e-03 3.054138064e-05 -1.036612337e-07 2.110156367e-10 -2.572544039e-13 1.737656183e-16 -5.013974215e-20);
+        kappaCoeffs<8> (1.360381553e-01 7.341999563e-05 -7.321096349e-07 7.151282646e-10 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00);
+    }
+}

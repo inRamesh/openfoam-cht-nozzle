@@ -1,0 +1,13 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvModels;
+}
+
+// The fluid solver leaves out viscous work in the energy equation.
+// Without it the heat flux after the throat comes out far too low.
+viscousHeating
+{
+    type            viscousHeating;
+}

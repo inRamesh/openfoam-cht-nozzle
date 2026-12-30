@@ -1,0 +1,28 @@
+#!/bin/sh
+# Heated kerosene tube, compared with measured wall temperatures.
+# ./Allrun is 300 kW/m2. Q=4e5 ./Allrun is 400 kW/m2.
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# mesh: Gmsh writes it, gmshToFoam reads it, then the patches get their types
+runApplication gmsh -3 tube2d.geo -o tube2d.msh
+runApplication gmshToFoam tube2d.msh
+for p in heated unheated; do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wall > /dev/null; done
+for p in back front;      do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wedge > /dev/null; done
+runApplication checkMesh
+
+cp -r 0.orig 0
+[ -n "$Q" ] && sed -i "s/constant 3e5/constant $Q/" 0/T
+runApplication decomposePar
+
+# first order until the flow has formed
+cp system/fvSchemes.first system/fvSchemes; cp system/fvSolution.first system/fvSolution
+foamDictionary system/controlDict -entry endTime -set 500 > /dev/null
+runParallel foamRun
+
+# second order for the result
+cp system/fvSchemes.second system/fvSchemes; cp system/fvSolution.second system/fvSolution
+foamDictionary system/controlDict -entry endTime -set 2000 > /dev/null
+runParallel -a foamRun
+
+runApplication reconstructPar -latestTime

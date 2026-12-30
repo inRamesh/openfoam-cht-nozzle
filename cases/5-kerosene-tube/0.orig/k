@@ -1,0 +1,19 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.009507;
+
+boundaryField
+{
+    inlet { type turbulentIntensityKineticEnergyInlet; intensity 0.05; value uniform 0.009507; }
+    outlet { type zeroGradient; }
+    "(un)?heated" { type fixedValue; value uniform 1e-10; }
+    back { type wedge; }
+    front { type wedge; }
+}

@@ -1,0 +1,18 @@
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (-6 0 0);
+
+boundaryField
+{
+    coolantInlet { type fixedValue; value uniform (-6 0 0); }   // enters at the nozzle exit, against the gas
+    coolantOutlet { type pressureInletOutletVelocity; value uniform (-6 0 0); }
+    coolant_to_steel { type noSlip; }
+    "symmetry.*" { type symmetry; }
+}

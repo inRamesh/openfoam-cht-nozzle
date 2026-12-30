@@ -1,0 +1,66 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// Start field: ideal nozzle flow without friction, as a table of position (m) and value.
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField
+{
+    type        distanceFunction;
+    direction   (1 0 0);
+    function
+    {
+        type    table;
+        values
+        (
+            (-0.4572 1.38052e+06)
+            (0.0000 1.38051e+06)
+            (0.0060 1.38021e+06)
+            (0.0120 1.37946e+06)
+            (0.0181 1.37795e+06)
+            (0.0241 1.37571e+06)
+            (0.0301 1.3726e+06)
+            (0.0361 1.36821e+06)
+            (0.0421 1.3618e+06)
+            (0.0482 1.35213e+06)
+            (0.0542 1.33693e+06)
+            (0.0602 1.31166e+06)
+            (0.0662 1.26623e+06)
+            (0.0722 1.18422e+06)
+            (0.0783 1.06852e+06)
+            (0.0843 921893)
+            (0.0903 741585)
+            (0.0907 741585)
+            (0.0963 583073)
+            (0.1023 425016)
+            (0.1084 313606)
+            (0.1144 244755)
+            (0.1204 197107)
+            (0.1264 162200)
+            (0.1324 135682)
+            (0.1385 115002)
+            (0.1445 98546.8)
+            (0.1505 85237.7)
+        );
+    }
+}
+
+boundaryField
+{
+    inlet
+    {
+        type            totalPressure;
+        p0              uniform 1385846;      // 13.86 bar
+        psi             psi;
+        gamma           1.351;
+        value           $p0;
+    }
+    outlet { type zeroGradient; }           // supersonic: nothing travels back upstream
+    "(approach|nozzle)" { type zeroGradient; }
+    back { type wedge; }
+    front { type wedge; }
+}

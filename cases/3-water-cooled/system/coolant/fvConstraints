@@ -1,0 +1,15 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      fvConstraints;
+}
+
+// Safety limits for the first iterations. They must not be active in the converged result.
+limitT
+{
+    type            limitTemperature;
+    cellZone        all;
+    min             290;
+    max             450;
+}

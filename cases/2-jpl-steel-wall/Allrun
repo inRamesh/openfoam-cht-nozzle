@@ -1,0 +1,28 @@
+#!/bin/sh
+# Hot gas and the steel wall JPL used, solved together.
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# mesh: one Gmsh file with a named volume for gas and for steel, split into two regions
+runApplication gmsh -3 jplwall2d.geo -o jplwall2d.msh
+runApplication gmshToFoam jplwall2d.msh
+for p in approach waterSide steelEnds; do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wall > /dev/null; done
+for p in backGas frontGas backSteel frontSteel; do foamDictionary constant/polyMesh/boundary -entry entry0/$p/type -set wedge > /dev/null; done
+runApplication splitMeshRegions -cellZones '(gas steel)'
+rm -rf constant/polyMesh constant/cellToRegion 0
+for r in gas steel; do runApplication -s $r checkMesh -region $r; done
+
+cp -r 0.orig 0
+runApplication decomposePar -allRegions
+
+# first order until the flow has formed
+for f in fvSchemes fvSolution; do cp system/gas/$f.first system/gas/$f; done
+foamDictionary system/controlDict -entry endTime -set 1000 > /dev/null
+runParallel foamMultiRun
+
+# second order for the result
+for f in fvSchemes fvSolution; do cp system/gas/$f.second system/gas/$f; done
+foamDictionary system/controlDict -entry endTime -set 3000 > /dev/null
+runParallel -a foamMultiRun
+
+runApplication reconstructPar -allRegions -latestTime

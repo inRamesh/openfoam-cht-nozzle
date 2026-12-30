@@ -1,0 +1,22 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 300;
+
+boundaryField
+{
+    coolantInlet { type fixedValue; value uniform 300; }
+    coolantOutlet { type inletOutlet; inletValue uniform 300; value uniform 300; }
+    coolant_to_steel
+    {
+        type            coupledTemperature;
+        value           uniform 330;
+    }
+    "symmetry.*" { type symmetry; }
+}

@@ -1,0 +1,25 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      physicalProperties;
+}
+
+thermoType
+{
+    type            heSolidThermo;
+    mixture         pureMixture;
+    transport       constIsoSolid;
+    thermo          eConst;
+    equationOfState rhoConst;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+mixture // type 502 steel (5 % chromium), the steel JPL used; 33.9 W/m K is from NBS Report 5788 (1958), measured on a specimen supplied by JPL
+{
+    specie          { molWeight 55; }
+    equationOfState { rho 8000; }
+    transport       { kappa 33.9; }
+    thermodynamics  { hf 0; Cv 500; }
+}

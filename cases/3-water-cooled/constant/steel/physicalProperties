@@ -1,0 +1,25 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      physicalProperties;
+}
+
+thermoType
+{
+    type            heSolidThermo;
+    mixture         pureMixture;
+    transport       constIsoSolid;
+    thermo          eConst;
+    equationOfState rhoConst;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+mixture // 304 stainless steel
+{
+    specie          { molWeight 55; }
+    equationOfState { rho 8000; }
+    transport       { kappa 16.3; }
+    thermodynamics  { hf 0; Cv 500; }
+}

@@ -1,0 +1,23 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0.135;
+
+boundaryField
+{
+    coolantInlet
+    {
+        type            turbulentIntensityKineticEnergyInlet;
+        intensity       0.05;
+        value           uniform 0.135;
+    }
+    coolantOutlet { type inletOutlet; inletValue uniform 0.135; value uniform 0.135; }
+    coolant_to_steel { type fixedValue; value uniform 1e-10; }
+    "symmetry.*" { type symmetry; }
+}

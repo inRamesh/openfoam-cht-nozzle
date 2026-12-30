@@ -1,0 +1,28 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      physicalProperties;
+}
+
+thermoType
+{
+    type            hePsiThermo;
+    mixture         pureMixture;
+    transport       polynomial;
+    thermo          hPolynomial;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+mixture // air, polynomial fits to property tables
+{
+    specie         { molWeight 28.966; }
+    thermodynamics { hf 0; sf 0; CpCoeffs<8> (1.049081918e+03 -3.780452880e-01 8.898101898e-04 -4.242424242e-07 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00); }
+    transport
+    {
+        muCoeffs<8>    (1.054027031e-06 7.048252097e-08 -4.686440501e-11 1.717226284e-14 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00);
+        kappaCoeffs<8> (-3.367632368e-04 9.896287046e-05 -3.453046953e-08 1.165501166e-12 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00);
+    }
+}

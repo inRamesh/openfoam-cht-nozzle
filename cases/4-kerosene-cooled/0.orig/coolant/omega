@@ -1,0 +1,23 @@
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    object      omega;
+}
+
+dimensions      [0 0 -1 0 0 0 0];
+
+internalField   uniform 3.354e+04;
+
+boundaryField
+{
+    coolantInlet
+    {
+        type            turbulentMixingLengthFrequencyInlet;
+        mixingLength    2e-4;               // 7 % of the channel's hydraulic diameter
+        value           uniform 3354;
+    }
+    coolantOutlet { type inletOutlet; inletValue uniform 3354; value uniform 3354; }
+    coolant_to_steel { type omegaWallFunction; value uniform 3354; }
+    "symmetry.*" { type symmetry; }
+}

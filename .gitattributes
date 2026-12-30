@@ -2,3 +2,6 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.png binary
+
+# .geo files are Gmsh meshes; GitHub mistakes them for GLSL graphics code
+*.geo linguist-detectable=false

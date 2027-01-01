@@ -143,5 +143,6 @@ This DOI always leads to the newest version. Version 1.0 is [10.5281/zenodo.2578
 - Kerosene: [NISTIR 6646](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6646.pdf) (density, conductivity, viscosity) and [NASA CR-168277](https://ntrs.nasa.gov/citations/19840004157), Table IV (heat capacity).
 - Tube: experiment by C. B. Zhang, as reported by Cheng, Tao, Zhu and Wu, *Applied Thermal Engineering* 134 (2018), Fig. 8.
 - BSL model: Menter, *AIAA Journal* 32 (1994). Others also found it better than SST on this nozzle: [arXiv 2411.19792](https://arxiv.org/abs/2411.19792).
+- Method: solving hot gas, wall and coolant together is established for rocket cooling. Examples: Negishi, Daimon, Kawashima and Yamanishi, AIAA 2013-3997 (2013), [doi:10.2514/6.2013-3997](https://doi.org/10.2514/6.2013-3997), a 3D model of the LE-5B thrust chamber with combustion; and Haeri, Farshi Fasih and Rafee, *Journal of Heat and Mass Transfer Research* 13 (2026), [doi:10.22075/JHMTR.2026.40123.1914](https://doi.org/10.22075/JHMTR.2026.40123.1914), a 2D axisymmetric model. No files or data from either are used here.
 
 The reports are linked, not copied. Code: MIT licence. OpenFOAM is a trademark of OpenCFD Ltd. This project is not affiliated with OpenCFD, the OpenFOAM Foundation, NASA or JPL.
